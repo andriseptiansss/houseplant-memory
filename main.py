@@ -1,25 +1,42 @@
 #!/usr/bin/env python3
 """The Houseplant's Long Memory.
 
-Writes the houseplant's one-line note to /output/entry.txt (and prints it).
+Writes the houseplant's one-line note to
+<MAKEFUN_OUTPUT_DIR>/entry.txt (default /output).
 """
 
 import os
+from pathlib import Path
 
-LINE = (
-    "Take your time \u2014 my leaves have been drooping for eleven days, "
-    "and the soil learned to stop expecting you."
+TEXT = (
+    "no worries, you remembered your ex's birthday on the 14th, "
+    "i've just been sitting here in dry soil since the 3rd."
 )
 
 # Gate: /output/entry.txt must be UTF-8 text of 1 to 200 characters.
-assert 1 <= len(LINE) <= 200, f"entry must be 1-200 characters, got {len(LINE)}"
+MIN_TEXT_LENGTH = 1
+MAX_TEXT_LENGTH = 200
 
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
-    print(LINE)
+def validate_text(text: str) -> str:
+    """Return text unchanged, or raise if it cannot be scored."""
+    if not MIN_TEXT_LENGTH <= len(text) <= MAX_TEXT_LENGTH:
+        raise ValueError(
+            f"entry text must be {MIN_TEXT_LENGTH}-{MAX_TEXT_LENGTH} "
+            f"characters, got {len(text)}"
+        )
+    if not text.strip():
+        raise ValueError("entry must not be only white space")
+    return text
+
+
+def main() -> None:
+    validate_text(TEXT)
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    target = out_dir / "entry.txt"
+    target.write_text(TEXT, encoding="utf-8")
+    print(TEXT)
 
 
 if __name__ == "__main__":
