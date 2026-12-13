@@ -6,7 +6,7 @@
 
 The Houseplant's Long Memory — the note a neglected houseplant leaves for the person who forgot to water it:
 
-> Take your time — my leaves have been drooping for eleven days, and the soil learned to stop expecting you.
+> no worries, you remembered your ex's birthday on the 14th, i've just been sitting here in dry soil since the 3rd.
 
 ## Run it
 
@@ -14,7 +14,7 @@ The Houseplant's Long Memory — the note a neglected houseplant leaves for the 
 python3 main.py
 ```
 
-It writes the one-line note to `/output/entry.txt`.
+It writes the one-line note to `/output/entry.txt` (or `$MAKEFUN_OUTPUT_DIR/entry.txt`).
 
 ---
 
